@@ -1185,3 +1185,88 @@ body.holiday-enabled .site-wrap > main {
 @media print {
   .holiday-garland,.holiday-snow {display:none!important}
 }
+
+
+/* V37: Weihnachtsdeko auf Mobilgeräten sichtbar, ohne Buchinhalt zu verdecken. */
+/* Auf dem Handy füllt das Buch nahezu die gesamte Breite. Deshalb sitzt
+   die Girlande als eigener schmaler Streifen OBERHALB der Navigation statt
+   unsichtbar hinter dem Buch. Texte, Buttons und Blätter bleiben frei. */
+@media (max-width:650px) {
+  body.holiday-enabled .site-wrap > .holiday-garland {
+    position:relative;
+    inset:auto;
+    top:auto;
+    left:auto;
+    right:auto;
+    flex:0 0 106px;
+    width:100%;
+    height:106px;
+    z-index:1;
+    display:block;
+    opacity:1;
+    overflow:hidden;
+    pointer-events:none;
+    background:linear-gradient(180deg,#f9f4ed 0%,#f0e5d7 100%);
+    border-bottom:1px solid rgba(151,125,94,.20);
+  }
+  body.holiday-enabled .site-wrap > .holiday-garland::before,
+  body.holiday-enabled .site-wrap > .holiday-garland::after {
+    top:0;
+    height:106px;
+    width:50%;
+    opacity:1;
+    background-image:url("assets/weihnachtsgirlande.svg?v=muhr-logo-v36");
+    background-size:900px auto;
+    background-repeat:no-repeat;
+  }
+  body.holiday-enabled .site-wrap > .holiday-garland::before {
+    left:0;
+    right:auto;
+    background-position:left top;
+  }
+  body.holiday-enabled .site-wrap > .holiday-garland::after {
+    left:auto;
+    right:0;
+    background-position:right top;
+  }
+  /* Schnee bewegt sich ausschließlich im Weihnachtstreifen; dadurch
+     schweben keine Flocken über Texten oder Bedienfeldern. */
+  body.holiday-enabled .site-wrap > .holiday-snow {
+    position:absolute;
+    inset:0 0 auto;
+    top:0;
+    height:106px;
+    z-index:2;
+    opacity:.8;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  body.holiday-enabled .holiday-flake {
+    width:min(var(--flake-size,4px),4px);
+    height:min(var(--flake-size,4px),4px);
+    box-shadow:none;
+    animation-name:holiday-mobile-snowfall;
+    animation-duration:11s;
+  }
+}
+@keyframes holiday-mobile-snowfall {
+  from {transform:translate3d(0,-12px,0)}
+  to {transform:translate3d(var(--flake-drift,20px),122px,0)}
+}
+@media (max-width:380px) {
+  body.holiday-enabled .site-wrap > .holiday-garland {
+    flex-basis:100px;
+    height:100px;
+  }
+  body.holiday-enabled .site-wrap > .holiday-garland::before,
+  body.holiday-enabled .site-wrap > .holiday-garland::after {
+    height:100px;
+    background-size:830px auto;
+  }
+  body.holiday-enabled .site-wrap > .holiday-snow {height:100px}
+}
+@media (prefers-reduced-motion:reduce) {
+  body.holiday-enabled .holiday-flake {
+    animation:none!important;
+  }
+}
