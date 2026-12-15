@@ -1113,7 +1113,7 @@ body.holiday-enabled .site-wrap > main {
   top:68px;
   height:250px;
   z-index:0;
-  background:url("assets/weihnachtsgirlande.svg") top center/100% auto no-repeat;
+  background:url("assets/weihnachtsgirlande.svg?v=muhr-logo-v36") top center/100% auto no-repeat;
   opacity:.88;
 }
 .holiday-snow {
@@ -1162,7 +1162,7 @@ body.holiday-enabled .site-wrap > main {
     top:0;
     height:142px;
     width:50%;
-    background-image:url("assets/weihnachtsgirlande.svg");
+    background-image:url("assets/weihnachtsgirlande.svg?v=muhr-logo-v36");
     background-repeat:no-repeat;
     background-size:820px auto;
   }
