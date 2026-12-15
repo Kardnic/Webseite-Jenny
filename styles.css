@@ -1405,3 +1405,117 @@ body.season-active .header-contact:hover {
     height:77px;
   }
 }
+
+
+/* V41: Jahreskalender für Valentinstag, Karneval, Ostern, Muttertag, Herbst. */
+/* Die neuen Motive verwenden denselben, bereits erprobten Headeraufbau
+   wie Weihnachten; die Bildmitte bleibt für die Navigation frei. */
+body.season-valentine .season-decor {
+  --art-url:url("assets/saison-valentinstag.svg?v=41");
+}
+body.season-carnival .season-decor {
+  --art-url:url("assets/saison-karneval.svg?v=41");
+}
+body.season-easter .season-decor {
+  --art-url:url("assets/saison-ostern.svg?v=41");
+}
+body.season-mother .season-decor {
+  --art-url:url("assets/saison-muttertag.svg?v=41");
+}
+body.season-autumn .season-decor {
+  --art-url:url("assets/saison-herbst.svg?v=41");
+}
+body:is(.season-valentine,.season-carnival,.season-easter,.season-mother,.season-autumn) .season-decor {
+  --art-size:min(1700px,max(1280px,100vw));
+  --art-top:-13px;
+}
+body:is(.season-valentine,.season-mother) .site-header {
+  background:linear-gradient(180deg,#f9eeed 0%,#fcf8f2 63%,#f8f0e9 100%);
+  border-bottom-color:rgba(194,145,151,.37);
+}
+body.season-carnival .site-header {
+  background:linear-gradient(180deg,#faf1e9 0%,#fcf8f2 62%,#f7f0e6 100%);
+  border-bottom-color:rgba(182,93,95,.29);
+}
+body.season-easter .site-header {
+  background:linear-gradient(180deg,#f1f5ee 0%,#fcf9f2 60%,#f5f0e5 100%);
+  border-bottom-color:rgba(139,163,131,.41);
+}
+body.season-autumn .site-header {
+  background:linear-gradient(180deg,#f6eee2 0%,#fcf8f2 62%,#f6eadb 100%);
+  border-bottom-color:rgba(162,113,70,.34);
+}
+body.season-valentine .season-caption,
+body.season-mother .season-caption {color:#b17d8f;}
+body.season-carnival .season-caption {color:#aa5059;}
+body.season-easter .season-caption {color:#6e9178;}
+body.season-autumn .season-caption {color:#a16f4a;}
+body.season-carnival .chapter-nav a[aria-current="page"]::after {
+  background:linear-gradient(90deg,#ba4855,#e5cead,#ba4855);
+}
+body.season-valentine .chapter-nav a[aria-current="page"]::after,
+body.season-mother .chapter-nav a[aria-current="page"]::after {
+  background:linear-gradient(90deg,#b98192,#ead0cc,#b98192);
+}
+body.season-easter .chapter-nav a[aria-current="page"]::after {
+  background:linear-gradient(90deg,#83a18b,#d9c7a6,#83a18b);
+}
+body.season-autumn .chapter-nav a[aria-current="page"]::after {
+  background:linear-gradient(90deg,#a16e49,#e6c399,#a16e49);
+}
+
+/* Kleine, ruhige Akzentpartikel passend zur Saison. Durch die bestehende
+   Schutzregel (pointer-events:none) bleibt die Buchseite voll bedienbar. */
+.season-particles-carnival .season-particle {
+  border-radius:1px;
+  background:linear-gradient(135deg,#d9b786,#a73d4c);
+  animation:season-goldfall var(--particle-speed,22s) linear var(--particle-delay,0s) infinite;
+}
+.season-particles-carnival .season-particle:nth-child(3n) {background:#f8f1e4;}
+.season-particles-carnival .season-particle:nth-child(4n) {background:#c9a46c;}
+.season-particles-valentine .season-particle {
+  background:#d89daa;
+  clip-path:polygon(50% 95%,12% 58%,6% 34%,14% 12%,32% 7%,50% 24%,68% 7%,86% 12%,94% 34%,88% 58%);
+  width:calc(var(--particle-size,4px) * 2);
+  height:calc(var(--particle-size,4px) * 2);
+  animation:season-goldfall var(--particle-speed,25s) linear var(--particle-delay,0s) infinite;
+}
+.season-particles-valentine .season-particle:nth-child(3n) {background:#f1d8dd;}
+.season-particles-easter .season-particle,
+.season-particles-mother .season-particle {
+  background:linear-gradient(135deg,#f4ded6,#cfa2b8);
+  border-radius:70% 8% 75% 15%;
+  transform-origin:center;
+  animation:season-goldfall var(--particle-speed,27s) linear var(--particle-delay,0s) infinite;
+}
+.season-particles-easter .season-particle:nth-child(3n) {background:#a9c1a8;}
+.season-particles-mother .season-particle:nth-child(4n) {background:#e5bed1;}
+.season-particles-autumn .season-particle {
+  background:linear-gradient(135deg,#dcb886,#a76b43);
+  clip-path:polygon(50% 0,68% 28%,95% 16%,82% 46%,99% 69%,64% 67%,50% 99%,36% 67%,1% 69%,18% 46%,5% 16%,32% 28%);
+  width:calc(var(--particle-size,4px) * 2);
+  height:calc(var(--particle-size,4px) * 2);
+  animation:season-goldfall var(--particle-speed,28s) linear var(--particle-delay,0s) infinite;
+}
+.season-particles-autumn .season-particle:nth-child(3n) {background:#a9a783;}
+@media(max-width:900px) {
+  body:is(.season-valentine,.season-carnival,.season-easter,.season-mother,.season-autumn) .season-decor {
+    --art-size:1100px;
+    --art-top:-6px;
+  }
+}
+@media(max-width:650px) {
+  body:is(.season-valentine,.season-carnival,.season-easter,.season-mother,.season-autumn) .season-decor {
+    --art-size:850px;
+    --art-top:-2px;
+  }
+  body:is(.season-valentine,.season-carnival,.season-easter,.season-mother,.season-autumn) .season-caption {
+    font-size:clamp(13px,3.8vw,17px);
+    line-height:1.13;
+  }
+}
+@media(max-width:370px) {
+  body:is(.season-valentine,.season-carnival,.season-easter,.season-mother,.season-autumn) .season-decor {
+    --art-size:770px;
+  }
+}
