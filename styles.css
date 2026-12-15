@@ -1087,186 +1087,193 @@ html,body{max-width:100%;overflow-x:clip}
   .legal-visit-section .legal-visit-caption {font-size:10.5px}
 }
 
-
-/* V35: Christmas overlay – Weihnachtsdekoration im Seitenhintergrund.
-   Die weihnachtlichen Elemente liegen bewusst HINTER sämtlichen Texten,
-   Bildern, Navigationselementen und Buchseiten. */
-body.holiday-enabled .site-wrap {
+/* V38: Weihnachten direkt IM Header; ab 28.12. Silvester, beides ohne
+   Eingriff in Buchbedienung. Schnee/Goldfunken dürfen vor dem Buch schweben. */
+body.season-active .site-wrap {
   position:relative;
   isolation:isolate;
 }
-body.holiday-enabled .site-header {
+body.season-active .site-header {
   position:relative;
   z-index:30;
+  isolation:isolate;
+  padding-top:clamp(65px,5vw,78px);
+  background:linear-gradient(180deg,#f9f2e7 0%,#fcf8f2 56%,#f7f0e6 100%);
+  border-bottom:1px solid rgba(177,145,106,.44);
+  box-shadow:0 6px 15px rgba(62,43,25,.06);
 }
-body.holiday-enabled .book-main,
-body.holiday-enabled .site-wrap > .footer,
-body.holiday-enabled .site-wrap > main {
+body.season-newyear .site-header {
+  background:linear-gradient(180deg,#edf2f4 0%,#fcf9f3 60%,#f6efe5 100%);
+  border-bottom-color:rgba(162,135,97,.55);
+}
+body.season-active .site-header > :not(.season-decor) {
   position:relative;
   z-index:2;
 }
-.holiday-garland {
+/* Der Header ist die einzige feste Schmuckfläche. Das bisherige zusätzliche
+   Band OBERHALB der Navigation entfällt vollständig. */
+body.season-active .season-decor {
   position:absolute;
-  pointer-events:none;
-  user-select:none;
+  z-index:0;
+  top:0;
   inset-inline:0;
-  top:68px;
-  height:250px;
-  z-index:0;
-  background:url("assets/weihnachtsgirlande.svg?v=muhr-logo-v36") top center/100% auto no-repeat;
-  opacity:.88;
-}
-.holiday-snow {
-  position:fixed;
-  inset:0;
-  z-index:0;
+  height:103px;
   pointer-events:none;
   user-select:none;
   overflow:hidden;
+}
+body.season-christmas .season-decor {
+  --art-url:url("assets/weihnachtsgirlande.svg?v=muhr-logo-v36");
+  --art-size:max(1400px,100vw);
+  --art-top:-51px;
+}
+body.season-newyear .season-decor {
+  --art-url:url("assets/silvester-feuerwerk.svg?v=38");
+  --art-size:max(1400px,100vw);
+  --art-top:-34px;
+}
+.season-decor::before,
+.season-decor::after {
+  content:"";
+  position:absolute;
+  top:0;
+  height:100%;
+  width:50%;
+  pointer-events:none;
+  background-image:var(--art-url);
+  background-repeat:no-repeat;
+  background-size:var(--art-size) auto;
+  opacity:.97;
+}
+.season-decor::before {
+  left:0;
+  background-position:left var(--art-top);
+}
+.season-decor::after {
+  right:0;
+  background-position:right var(--art-top);
+}
+.season-caption {
+  position:absolute;
+  z-index:1;
+  display:block;
+  top:23px;
+  left:30%;
+  width:40%;
+  color:#987651;
+  text-align:center;
+  font:italic 500 clamp(18px,2.1vw,25px)/1.15 var(--serif);
+  letter-spacing:.025em;
+  text-shadow:0 1px 3px rgba(255,255,255,.7);
+}
+body.season-newyear .season-caption {color:#6b5b4b;}
+body.season-active .chapter-nav a[aria-current="page"]::after {
+  background:linear-gradient(90deg,#9d754a,#dfc39a,#9d754a);
+  height:2px;
+}
+body.season-active .header-contact {
+  border:1px solid rgba(217,191,150,.52);
+  background:linear-gradient(135deg,#112a40,#213e56);
+  box-shadow:0 5px 14px rgba(16,40,60,.11);
+}
+body.season-active .header-contact:hover {
+  background:linear-gradient(135deg,#19374f,#30516a);
+}
+
+/* Optische Partikel über dem gesamten Viewport, auch über dem Buch.
+   Absolut keine Maus- oder Touch-Ereignisse. */
+.season-particles {
+  position:fixed;
+  inset:0;
+  z-index:90;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  pointer-events:none !important;
+  user-select:none;
   contain:layout paint style;
 }
-.holiday-flake {
+.season-particle {
   position:absolute;
   top:-12px;
-  left:var(--flake-x,50%);
+  left:var(--particle-x,50%);
   display:block;
-  width:var(--flake-size,4px);
-  height:var(--flake-size,4px);
-  border-radius:50%;
-  background:rgba(255,255,255,var(--flake-alpha,.5));
-  box-shadow:0 0 3px rgba(255,255,255,.45);
+  width:var(--particle-size,4px);
+  height:var(--particle-size,4px);
+  pointer-events:none !important;
+  opacity:var(--particle-opacity,.4);
   will-change:transform;
-  animation:holiday-snowfall var(--flake-speed,23s) linear var(--flake-delay,0s) infinite;
 }
-@keyframes holiday-snowfall {
+.season-particles-christmas .season-particle {
+  border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#fff 48%,rgba(145,170,187,.36) 100%);
+  box-shadow:0 0 2px rgba(51,78,91,.18),0 0 4px rgba(255,255,255,.75);
+  animation:season-snowfall var(--particle-speed,25s) linear var(--particle-delay,0s) infinite;
+}
+.season-particles-newyear .season-particle {
+  border-radius:1px;
+  background:linear-gradient(135deg,#f1d5a4,#b58e56);
+  box-shadow:0 0 4px rgba(226,183,116,.42);
+  animation:season-goldfall var(--particle-speed,16s) linear var(--particle-delay,0s) infinite;
+}
+.season-particles-newyear .season-particle:nth-child(5n) {
+  border-radius:50%;
+  background:#7393a5;
+}
+@keyframes season-snowfall {
   from {transform:translate3d(0,-12px,0)}
-  to {transform:translate3d(var(--flake-drift,30px),calc(100vh + 30px),0)}
+  to {transform:translate3d(var(--particle-drift,30px),calc(100vh + 30px),0)}
 }
-@media (max-width:900px) {
-  .holiday-garland {
-    top:64px;
-    background-size:125% auto;
-  }
+@keyframes season-goldfall {
+  from {transform:translate3d(0,-12px,0) rotate(0deg)}
+  to {transform:translate3d(var(--particle-drift,30px),calc(100vh + 30px),0) rotate(var(--particle-rotation,240deg))}
 }
-@media (max-width:650px) {
-  .holiday-garland {
-    top:58px;
-    height:142px;
-    opacity:.8;
-    background:none;
+@media(max-width:900px) {
+  body.season-active .site-header {padding-top:80px;}
+  body.season-active .season-decor {height:96px;}
+  body.season-christmas .season-decor {
+    --art-size:1100px;
+    --art-top:-31px;
   }
-  .holiday-garland::before,
-  .holiday-garland::after {
-    content:"";
-    position:absolute;
-    top:0;
-    height:142px;
-    width:50%;
-    background-image:url("assets/weihnachtsgirlande.svg?v=muhr-logo-v36");
-    background-repeat:no-repeat;
-    background-size:820px auto;
-  }
-  .holiday-garland::before {
-    left:0;
-    background-position:left top;
-  }
-  .holiday-garland::after {
-    right:0;
-    background-position:right top;
-  }
-  .holiday-flake {
-    box-shadow:none;
+  body.season-newyear .season-decor {
+    --art-size:1100px;
+    --art-top:-24px;
   }
 }
-@media (prefers-reduced-motion:reduce) {
-  .holiday-snow,
-  .holiday-flake {display:none!important;animation:none!important}
+@media(max-width:650px) {
+  body.season-active .site-header {
+    padding-top:89px;
+    border-bottom-color:rgba(177,145,106,.40);
+  }
+  body.season-active .season-decor {height:88px;}
+  body.season-christmas .season-decor {
+    --art-size:850px;
+    --art-top:-4px;
+  }
+  body.season-newyear .season-decor {
+    --art-size:850px;
+    --art-top:-4px;
+  }
+  .season-caption {
+    top:22px;
+    left:19%;
+    width:62%;
+    font-size:clamp(14px,4.2vw,18px);
+    line-height:1.15;
+  }
+  .season-particles-christmas .season-particle {
+    box-shadow:0 0 1px rgba(68,88,98,.20);
+  }
+}
+@media(max-width:370px) {
+  body.season-christmas .season-decor,
+  body.season-newyear .season-decor {--art-size:770px;}
+  .season-caption {font-size:15px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .season-particles,.season-particle {display:none!important;animation:none!important}
 }
 @media print {
-  .holiday-garland,.holiday-snow {display:none!important}
-}
-
-
-/* V37: Weihnachtsdeko auf Mobilgeräten sichtbar, ohne Buchinhalt zu verdecken. */
-/* Auf dem Handy füllt das Buch nahezu die gesamte Breite. Deshalb sitzt
-   die Girlande als eigener schmaler Streifen OBERHALB der Navigation statt
-   unsichtbar hinter dem Buch. Texte, Buttons und Blätter bleiben frei. */
-@media (max-width:650px) {
-  body.holiday-enabled .site-wrap > .holiday-garland {
-    position:relative;
-    inset:auto;
-    top:auto;
-    left:auto;
-    right:auto;
-    flex:0 0 106px;
-    width:100%;
-    height:106px;
-    z-index:1;
-    display:block;
-    opacity:1;
-    overflow:hidden;
-    pointer-events:none;
-    background:linear-gradient(180deg,#f9f4ed 0%,#f0e5d7 100%);
-    border-bottom:1px solid rgba(151,125,94,.20);
-  }
-  body.holiday-enabled .site-wrap > .holiday-garland::before,
-  body.holiday-enabled .site-wrap > .holiday-garland::after {
-    top:0;
-    height:106px;
-    width:50%;
-    opacity:1;
-    background-image:url("assets/weihnachtsgirlande.svg?v=muhr-logo-v36");
-    background-size:900px auto;
-    background-repeat:no-repeat;
-  }
-  body.holiday-enabled .site-wrap > .holiday-garland::before {
-    left:0;
-    right:auto;
-    background-position:left top;
-  }
-  body.holiday-enabled .site-wrap > .holiday-garland::after {
-    left:auto;
-    right:0;
-    background-position:right top;
-  }
-  /* Schnee bewegt sich ausschließlich im Weihnachtstreifen; dadurch
-     schweben keine Flocken über Texten oder Bedienfeldern. */
-  body.holiday-enabled .site-wrap > .holiday-snow {
-    position:absolute;
-    inset:0 0 auto;
-    top:0;
-    height:106px;
-    z-index:2;
-    opacity:.8;
-    overflow:hidden;
-    pointer-events:none;
-  }
-  body.holiday-enabled .holiday-flake {
-    width:min(var(--flake-size,4px),4px);
-    height:min(var(--flake-size,4px),4px);
-    box-shadow:none;
-    animation-name:holiday-mobile-snowfall;
-    animation-duration:11s;
-  }
-}
-@keyframes holiday-mobile-snowfall {
-  from {transform:translate3d(0,-12px,0)}
-  to {transform:translate3d(var(--flake-drift,20px),122px,0)}
-}
-@media (max-width:380px) {
-  body.holiday-enabled .site-wrap > .holiday-garland {
-    flex-basis:100px;
-    height:100px;
-  }
-  body.holiday-enabled .site-wrap > .holiday-garland::before,
-  body.holiday-enabled .site-wrap > .holiday-garland::after {
-    height:100px;
-    background-size:830px auto;
-  }
-  body.holiday-enabled .site-wrap > .holiday-snow {height:100px}
-}
-@media (prefers-reduced-motion:reduce) {
-  body.holiday-enabled .holiday-flake {
-    animation:none!important;
-  }
+  .season-decor,.season-particles {display:none!important}
+  body.season-active .site-header {padding-top:10px;background:#fcf8f2;}
 }
