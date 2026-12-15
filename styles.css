@@ -1086,3 +1086,102 @@ html,body{max-width:100%;overflow-x:clip}
   .legal-visit-section .legal-visit-value {font-size:clamp(37px,10vw,51px)}
   .legal-visit-section .legal-visit-caption {font-size:10.5px}
 }
+
+
+/* V35: Christmas overlay – Weihnachtsdekoration im Seitenhintergrund.
+   Die weihnachtlichen Elemente liegen bewusst HINTER sämtlichen Texten,
+   Bildern, Navigationselementen und Buchseiten. */
+body.holiday-enabled .site-wrap {
+  position:relative;
+  isolation:isolate;
+}
+body.holiday-enabled .site-header {
+  position:relative;
+  z-index:30;
+}
+body.holiday-enabled .book-main,
+body.holiday-enabled .site-wrap > .footer,
+body.holiday-enabled .site-wrap > main {
+  position:relative;
+  z-index:2;
+}
+.holiday-garland {
+  position:absolute;
+  pointer-events:none;
+  user-select:none;
+  inset-inline:0;
+  top:68px;
+  height:250px;
+  z-index:0;
+  background:url("assets/weihnachtsgirlande.svg") top center/100% auto no-repeat;
+  opacity:.88;
+}
+.holiday-snow {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  user-select:none;
+  overflow:hidden;
+  contain:layout paint style;
+}
+.holiday-flake {
+  position:absolute;
+  top:-12px;
+  left:var(--flake-x,50%);
+  display:block;
+  width:var(--flake-size,4px);
+  height:var(--flake-size,4px);
+  border-radius:50%;
+  background:rgba(255,255,255,var(--flake-alpha,.5));
+  box-shadow:0 0 3px rgba(255,255,255,.45);
+  will-change:transform;
+  animation:holiday-snowfall var(--flake-speed,23s) linear var(--flake-delay,0s) infinite;
+}
+@keyframes holiday-snowfall {
+  from {transform:translate3d(0,-12px,0)}
+  to {transform:translate3d(var(--flake-drift,30px),calc(100vh + 30px),0)}
+}
+@media (max-width:900px) {
+  .holiday-garland {
+    top:64px;
+    background-size:125% auto;
+  }
+}
+@media (max-width:650px) {
+  .holiday-garland {
+    top:58px;
+    height:142px;
+    opacity:.8;
+    background:none;
+  }
+  .holiday-garland::before,
+  .holiday-garland::after {
+    content:"";
+    position:absolute;
+    top:0;
+    height:142px;
+    width:50%;
+    background-image:url("assets/weihnachtsgirlande.svg");
+    background-repeat:no-repeat;
+    background-size:820px auto;
+  }
+  .holiday-garland::before {
+    left:0;
+    background-position:left top;
+  }
+  .holiday-garland::after {
+    right:0;
+    background-position:right top;
+  }
+  .holiday-flake {
+    box-shadow:none;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .holiday-snow,
+  .holiday-flake {display:none!important;animation:none!important}
+}
+@media print {
+  .holiday-garland,.holiday-snow {display:none!important}
+}
