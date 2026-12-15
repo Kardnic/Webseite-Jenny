@@ -1369,3 +1369,39 @@ body.season-active .header-contact:hover {
     font-size:9px;
   }
 }
+
+
+/* V40: Weihnachtskugeln vollständig sichtbar, Header in Desktopansicht ruhiger. */
+/* Die Logos in den Kugeln sitzen etwas höher als die Navigationszeile.
+   Die Dekoration reicht nicht mehr bis an die Trennlinie zum Buch. */
+@media (min-width:901px) {
+  body.season-active .site-header {
+    padding-top:34px;
+    padding-bottom:11px;
+    min-height:130px;
+  }
+  body.season-active .site-header .brand-logo {
+    width:64px;
+    height:80px;
+  }
+  body.season-active .season-decor {
+    height:132px;
+  }
+  body.season-christmas .season-decor {
+    --art-url:url("assets/weihnachtsheader-desktop.svg?v=40");
+    --art-top:0px;
+  }
+  body.season-active .season-caption {
+    top:9px;
+  }
+}
+@media (min-width:901px) and (max-width:1120px) {
+  body.season-active .site-header {
+    padding-top:36px;
+    min-height:133px;
+  }
+  body.season-active .site-header .brand-logo {
+    width:59px;
+    height:77px;
+  }
+}
