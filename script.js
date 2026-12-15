@@ -229,7 +229,10 @@ function setupRealPageFlip(){
       autoSize:false,
       mobileScrollSupport:true,
       swipeDistance:45,
-      clickEventForward:true
+      clickEventForward:true,
+      // Keine automatische Faltbewegung nur durch Maus-Hover.
+      // Seiten blättern weiterhin per Klick, Pfeiltasten und Wischgeste.
+      showPageCorners:false
     });
     flipbook.loadFromHTML(items);
     flipbook.turnToPage(current);
