@@ -1277,3 +1277,95 @@ body.season-active .header-contact:hover {
   .season-decor,.season-particles {display:none!important}
   body.season-active .site-header {padding-top:10px;background:#fcf8f2;}
 }
+
+
+/* V39: Desktop-Weihnachtsheader – kompakte Komposition mit ganzen Kugeln. */
+/* Im Desktop-Header keine halb abgeschnittenen Kugeln oder 75 px Leeraum.
+   Das spezielle SVG ist für eine Headerhöhe von ca. 145 px illustriert:
+   Logo-Kugeln außen, voll sichtbar; filigrane Zweige oben; Navigation frei. */
+@media(min-width:901px) {
+  body.season-active .site-header {
+    padding-top:45px;
+    padding-bottom:12px;
+    min-height:146px;
+    align-items:center;
+    box-shadow:
+      0 1px 0 rgba(150,114,76,.08),
+      0 8px 17px rgba(67,50,33,.045);
+  }
+  body.season-active .site-header .brand-logo {
+    width:66px;
+    height:85px;
+  }
+  body.season-active .season-decor {
+    height:148px;
+    overflow:hidden;
+  }
+  body.season-christmas .season-decor {
+    --art-url:url("assets/weihnachtsheader-desktop.svg?v=39");
+    --art-size:max(1320px,100vw);
+    --art-top:0px;
+  }
+  body.season-newyear .season-decor {
+    --art-url:url("assets/silvester-feuerwerk.svg?v=38");
+    --art-size:max(1320px,min(1530px,100vw));
+    --art-top:-2px;
+  }
+  body.season-active .season-caption {
+    top:11px;
+    left:50%;
+    width:auto;
+    padding:3px 9px;
+    transform:translateX(-50%);
+    font-size:clamp(20px,1.9vw,26px);
+    font-weight:500;
+    letter-spacing:.045em;
+    color:#997650;
+    white-space:nowrap;
+  }
+  body.season-active .season-caption::before,
+  body.season-active .season-caption::after {
+    content:"";
+    position:absolute;
+    top:49%;
+    width:36px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,#c6aa80);
+    opacity:.8;
+  }
+  body.season-active .season-caption::before {
+    right:100%;
+    margin-right:12px;
+  }
+  body.season-active .season-caption::after {
+    left:100%;
+    margin-left:12px;
+    transform:rotate(180deg);
+  }
+  body.season-active .chapter-nav {
+    gap:clamp(9px,1.25vw,23px);
+  }
+  body.season-active .chapter-nav a {
+    font-size:10px;
+    letter-spacing:.09em;
+  }
+  body.season-active .header-contact {
+    flex-shrink:0;
+  }
+}
+@media(min-width:901px) and (max-width:1120px) {
+  body.season-active .site-header {
+    padding-top:49px;
+    min-height:150px;
+  }
+  body.season-active .site-header .brand-logo {
+    width:61px;
+    height:79px;
+  }
+  body.season-active .chapter-nav {
+    gap:7px 10px;
+  }
+  body.season-active .chapter-nav a {
+    font-size:9px;
+  }
+}
